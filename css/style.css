@@ -1,0 +1,276 @@
+/* Reset & Variables */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary:   #6366f1;   /* indigo — accents, buttons */
+  --color-food:      #f59e0b;   /* amber  — Food slice */
+  --color-transport: #3b82f6;   /* blue   — Transport slice */
+  --color-fun:       #10b981;   /* emerald— Fun slice */
+  --color-bg:        #f8fafc;   /* near-white background */
+  --color-surface:   #ffffff;   /* card/surface white */
+  --color-text:      #1e293b;   /* dark slate text */
+  --color-muted:     #94a3b8;   /* muted slate for secondary text */
+  --color-danger:    #ef4444;   /* red — delete button, errors */
+}
+
+/* Layout */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  padding: 0 1rem 2rem;
+}
+
+header {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* === Components === */
+
+/* --- Balance Card --- */
+#balance {
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+#balance h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+#balance-amount {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* --- Form Card --- */
+#form-section {
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+}
+
+#form-section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+#transaction-form div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.875rem;
+}
+
+#transaction-form label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+#transaction-form input,
+#transaction-form select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.375rem;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#transaction-form input:focus,
+#transaction-form select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+#transaction-form button[type="submit"] {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+  margin-top: 0.25rem;
+}
+
+#transaction-form button[type="submit"]:hover {
+  opacity: 0.9;
+}
+
+#error-msg {
+  display: none;
+  color: var(--color-danger);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* --- Transaction List --- */
+#list-section {
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  grid-column: 1 / -1;
+}
+
+#list-section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+#transaction-list {
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.375rem;
+  background-color: var(--color-bg);
+}
+
+#transaction-list .item-name {
+  flex: 1;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+#transaction-list .category-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+#transaction-list .category-badge.food       { background-color: var(--color-food); }
+#transaction-list .category-badge.transport  { background-color: var(--color-transport); }
+#transaction-list .category-badge.fun        { background-color: var(--color-fun); }
+
+#transaction-list .item-amount {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+#transaction-list .btn-delete {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  line-height: 1;
+  transition: background-color 0.15s;
+}
+
+#transaction-list .btn-delete:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* --- Chart Container --- */
+#chart-section {
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#chart-section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  align-self: flex-start;
+}
+
+#spending-chart {
+  max-width: 320px;
+  width: 100%;
+}
+
+/* === Utilities & Responsive === */
+
+/* Show error message */
+#error-msg.error-visible {
+  display: block;
+  color: var(--color-danger);
+}
+
+/* Hide chart section */
+#chart-section.chart-hidden {
+  display: none;
+}
+
+/* Collapse to single column on small screens */
+@media (max-width: 640px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
