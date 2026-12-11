@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Expense &amp; Budget Visualizer</title>
     <link rel="stylesheet" href="css/style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
   </head>
   <body>
     <header>
       <h1>Expense &amp; Budget Visualizer</h1>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark/light mode">🌙</button>
     </header>
 
     <main>
@@ -66,9 +67,31 @@
 
       <section id="list-section">
         <h2>Transaction List</h2>
+        <div id="sort-controls">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select">
+            <option value="default">Default (Newest)</option>
+            <option value="amount-desc">Amount: High → Low</option>
+            <option value="amount-asc">Amount: Low → High</option>
+            <option value="category-az">Category: A → Z</option>
+          </select>
+        </div>
         <ul id="transaction-list"></ul>
       </section>
+
+      <section id="monthly-summary">
+        <h2>Monthly Summary</h2>
+        <div id="month-controls">
+          <label for="month-select">Month:</label>
+          <input type="month" id="month-select" />
+        </div>
+        <div id="monthly-stats">
+          <p id="monthly-total-label">Total Spending: <span id="monthly-total">0</span></p>
+          <ul id="monthly-breakdown"></ul>
+        </div>
+      </section>
     </main>
+
     <script defer src="js/app.js"></script>
   </body>
 </html>

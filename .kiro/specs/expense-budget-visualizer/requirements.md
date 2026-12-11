@@ -114,3 +114,45 @@ The Expense & Budget Visualizer is a client-side web application that lets users
 7.2 WHEN the user interacts with the Input Form, Transaction List, or Chart, THE System SHALL update the UI without any noticeable lag.
 
 7.3 THE System SHALL be usable as a standalone web page opened directly in a browser without any server-side configuration.
+
+### Requirement 8: Monthly Summary View
+
+**User Story:** As a user, I want to see a summary of my spending for a specific month so that I can review my finances month by month.
+
+#### Acceptance Criteria
+
+8.1 WHEN a Transaction is added, THE System SHALL record the current calendar month (YYYY-MM) as the Transaction's date.
+
+8.2 WHEN the page loads and existing Transactions in Local Storage have no date field, THE System SHALL assign the current calendar month to those Transactions as a migration fallback.
+
+8.3 THE System SHALL display a Monthly Summary section containing a month selector input, a total spending figure, and a per-category spending breakdown for the selected month.
+
+8.4 WHEN the user changes the month selector, THE System SHALL update the total spending figure and category breakdown to reflect only Transactions whose date matches the selected month.
+
+8.5 WHEN no Transactions exist for the selected month, THE System SHALL display a message indicating there are no transactions for that month.
+
+### Requirement 9: Sort Transactions
+
+**User Story:** As a user, I want to sort my transaction list by amount or category so that I can find and analyse entries more easily.
+
+#### Acceptance Criteria
+
+9.1 THE System SHALL display a sort control above the Transaction List with the options: Default (Newest), Amount High → Low, Amount Low → High, and Category A → Z.
+
+9.2 WHEN the user selects a sort option, THE System SHALL reorder the Transaction List immediately according to the selected option without modifying the underlying data or storage.
+
+9.3 WHEN the user deletes a Transaction while a non-default sort order is active, THE System SHALL remove the correct Transaction and re-render the list in the currently selected sort order.
+
+### Requirement 10: Dark/Light Mode Toggle
+
+**User Story:** As a user, I want to switch between dark and light colour themes so that I can use the application comfortably in different lighting conditions.
+
+#### Acceptance Criteria
+
+10.1 THE System SHALL display a toggle button in the header that switches between dark mode and light mode.
+
+10.2 WHEN the user activates the toggle, THE System SHALL apply the selected theme to all visible elements including text, cards, form inputs, the Chart legend, and Chart labels.
+
+10.3 WHEN the user activates the toggle, THE System SHALL save the selected theme preference to Local Storage so it persists on page reload.
+
+10.4 WHEN the page loads, THE System SHALL read the saved theme preference from Local Storage and apply it before rendering any other content.

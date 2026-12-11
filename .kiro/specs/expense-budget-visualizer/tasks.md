@@ -78,6 +78,42 @@ Build the entire client-side application in seven ordered waves. Waves 0–1 est
   - [x] 7.6. Open DevTools → Application → Local Storage; confirm the key `expense_transactions` holds a valid JSON array matching the current transaction list
     _Requirements: 5.1, 5.2_
 
+- [ ]* 8. Monthly Summary View (optional)
+  - [ ]* 8.1. Add a "Monthly Summary" section in `index.html` with a `<input type="month">` selector and two container elements: one for displaying total spending, another for the per-category breakdown
+    _Requirements: 8.3_
+  - [ ]* 8.2. Extend the Transaction data structure in `js/app.js` to include a `date` field; in `addTransaction` assign the current month as "YYYY-MM" to new Transactions; in `loadFromStorage` apply a migration step that assigns the current month to any Transaction missing a date field
+    _Requirements: 8.1, 8.2_
+  - [ ]* 8.3. Implement `renderMonthlySummary(yearMonth)` in `js/app.js`: filter Transactions whose date matches the given "YYYY-MM" string, compute the total spending and per-category totals, update the DOM; if no Transactions exist for the month, display "No transactions for this month."
+    _Requirements: 8.3, 8.4, 8.5_
+  - [ ]* 8.4. Attach a `change` event listener to the month selector that calls `renderMonthlySummary` with the new value; set the month selector's value to the current month on init; call `renderMonthlySummary` after every add or delete operation
+    _Requirements: 8.4_
+  - [ ]* 8.5. Add CSS styles in `css/style.css` for the monthly summary section: match the card styling used by other sections, style the breakdown list with per-category rows, ensure text colour and backgrounds adapt to dark mode
+    _Requirements: 8.3_
+
+- [ ]* 9. Sort Transactions (optional)
+  - [ ]* 9.1. Add a sort control in `index.html` above the transaction list: a `<select>` with options Default (Newest), Amount High → Low, Amount Low → High, and Category A → Z
+    _Requirements: 9.1_
+  - [ ]* 9.2. Add a module-level `sortOrder` variable in `js/app.js` initialised to 'default'; implement `getSortedTransactions()` that returns a copy of `transactions` sorted according to `sortOrder` without mutating the original array
+    _Requirements: 9.2_
+  - [ ]* 9.3. Update `renderTransactionList()` to call `getSortedTransactions()` instead of iterating `transactions` directly; ensure each delete button's `data-delete-id` holds the original transaction id so deletions work correctly regardless of sort order
+    _Requirements: 9.2, 9.3_
+  - [ ]* 9.4. Attach a `change` event listener to the sort control that updates `sortOrder` and calls `renderTransactionList()`
+    _Requirements: 9.2_
+  - [ ]* 9.5. Add CSS styles in `css/style.css` for the sort control: match the form input styling, ensure the control is readable in both light and dark modes
+    _Requirements: 9.1_
+
+- [ ]* 10. Dark/Light Mode Toggle (optional)
+  - [ ]* 10.1. Add a theme toggle button in the `<header>` of `index.html` positioned absolutely to the right; use emoji "🌙" for light mode and "☀️" for dark mode
+    _Requirements: 10.1_
+  - [ ]* 10.2. Add dark theme variable overrides in `css/style.css` on `body.dark`: override `--color-bg`, `--color-surface`, `--color-text`, and `--color-muted` with darker palette values; add additional rules to ensure form inputs, selects, transaction list items, and chart labels remain readable in dark mode
+    _Requirements: 10.2_
+  - [ ]* 10.3. Implement `initTheme()` in `js/app.js`: read the saved theme preference from Local Storage (key: 'expense_theme'); apply the dark class to `<body>` if the preference is 'dark'; attach a click listener to the toggle button that flips the theme, saves the new preference, and updates the button emoji
+    _Requirements: 10.1, 10.3, 10.4_
+  - [ ]* 10.4. Implement `applyTheme(isDark)` in `js/app.js`: toggle the 'dark' class on `<body>`, update the toggle button emoji, and update the Chart.js legend and label colours to remain readable; call `applyTheme` from `initTheme` on page load and from the toggle button click handler
+    _Requirements: 10.2, 10.4_
+  - [ ]* 10.5. Update `renderChart()` to set Chart.js `options.plugins.legend.labels.color` to a light colour in dark mode and a dark colour in light mode so the legend remains readable when the theme changes
+    _Requirements: 10.2_
+
 ## Task Dependency Graph
 
 ```json
@@ -89,7 +125,11 @@ Build the entire client-side application in seven ordered waves. Waves 0–1 est
     { "id": 3, "tasks": ["4.1", "4.2", "4.3"] },
     { "id": 4, "tasks": ["5.1", "5.2", "5.3", "5.4", "5.5"] },
     { "id": 5, "tasks": ["6.1", "6.2"] },
-    { "id": 6, "tasks": ["7.1", "7.2", "7.3", "7.4", "7.5", "7.6"] }
+    { "id": 6, "tasks": ["7.1", "7.2", "7.3", "7.4", "7.5", "7.6"] },
+    { "id": 7, "tasks": ["8.1", "8.2", "9.1", "10.1"] },
+    { "id": 8, "tasks": ["8.3", "8.5", "9.2", "9.5", "10.2"] },
+    { "id": 9, "tasks": ["8.4", "9.3", "9.4", "10.3", "10.4"] },
+    { "id": 10, "tasks": ["10.5"] }
   ]
 }
 ```
